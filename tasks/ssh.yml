@@ -1,0 +1,47 @@
+---
+- name: add identity key to authorized keys on host
+  authorized_key:
+    user: "{{ defaults_ssh_user }}"
+    key: "{{ lookup('file', defaults_ssh_identity_key) }}"
+  register: add_identity_key
+  when: defaults_ssh_identity_key is defined and defaults_ssh_user is defined
+
+- name: set PermitEmptyPasswords
+  lineinfile:
+    dest: "{{ defaults_ssh_sshd_config }}"
+    regexp: "^PermitEmptyPasswords"
+    line: "PermitEmptyPasswords no"
+  notify: restart sshd
+  when: defaults_ssh_permit_empty_password is defined and defaults_ssh_permit_empty_password == false
+
+- name: set PermitRootLogin
+  lineinfile:
+    dest: "{{ defaults_ssh_sshd_config }}"
+    regexp: "^PermitRootLogin"
+    line: "PermitRootLogin no"
+  notify: restart sshd
+  when: defaults_ssh_permit_root_login is defined and defaults_ssh_permit_root_login == false
+
+- name: set PasswordAuthentication
+  lineinfile:
+    dest: "{{ defaults_ssh_sshd_config }}"
+    regexp: "^#?PasswordAuthentication"
+    line: "PasswordAuthentication no"
+  when: add_identity_key is success and not add_identity_key is skipped and defaults_ssh_sshd_disable_password_login == true
+  notify: restart sshd
+
+- name: Change ssh port if not port 22
+  lineinfile:
+    dest: /etc/ssh/sshd_config
+    regexp: "^Port "
+    line: "Port {{ defaults_ssh_port }}"
+    state: present
+  when: defaults_ssh_port != 22
+
+- name: set PAM
+  lineinfile:
+    dest: "{{ defaults_ssh_sshd_config }}"
+    regexp: "^UsePAM"
+    line: "UsePAM yes"
+  when: defaults_ssh_use_pam == true
+  notify: restart sshd

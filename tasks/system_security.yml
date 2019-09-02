@@ -1,0 +1,36 @@
+---
+- name: Update APT package cache
+  apt:
+    update_cache: yes
+    cache_valid_time: 3600
+
+- name: Install required packages
+  package:
+    name: "{{ item }}"
+    update_cache: true
+    state: latest
+  loop: "{{ defaults_system_security_packages }}"
+# todo: periodic update intervals
+
+- name: whitelist fail2ban ips
+  copy:
+    dest: /etc/fail2ban/jail.d/zz_whitelist.conf
+    content: |
+      [DEFAULT]
+      ignoreip = {{ defaults_system_security_fail2ban_whitelist }}
+  notify: restart fail2ban
+
+- name: Configure logwatch emails
+  lineinfile:
+    dest: /etc/cron.daily/00logwatch
+    regexp: "^/usr/sbin/logwatch"
+    line: "/usr/sbin/logwatch --output mail --mailto {{ defaults_system_security_logwatch_email }} --detail high"
+    state: present
+    create: yes
+
+- name: Disable TCP timestamps
+  lineinfile:
+    dest: /etc/sysctl.conf
+    regexp: "^net.ipv4.tcp_timestamps="
+    line: "net.ipv4.tcp_timestamps=0"
+    state: present

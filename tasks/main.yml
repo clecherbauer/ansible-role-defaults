@@ -1,0 +1,32 @@
+---
+- name: set local hostname resolving
+  lineinfile:
+    path: /etc/hosts
+    regexp: "^127.0.0.1"
+    line: "127.0.0.1 localhost"
+    state: present
+
+- name: set local hostname resolving
+  lineinfile:
+    path: /etc/hosts
+    regexp: "^127.0.1.1"
+    line: "127.0.1.1 {{ inventory_hostname }} {{ inventory_hostname.split('.')[0] }}"
+    state: present
+
+- name: set local hostname
+  copy:
+    dest: /etc/hostname
+    content: "{{ inventory_hostname }}"
+
+- name: set local timezone
+  shell: |
+    timedatectl set-timezone Europe/Zurich
+
+- name: apply hostname
+  shell: hostname {{ inventory_hostname }}
+
+- include: motd.yml
+- include: packages.yml
+- include: users.yml
+- include: ssh.yml
+- include: system_security.yml

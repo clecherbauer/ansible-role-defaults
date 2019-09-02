@@ -1,0 +1,32 @@
+---
+defaults_motd_file: files/motd
+
+defaults_packages:
+  - aptitude
+  - curl
+  - cron
+  - htop
+  - nano
+  - sudo
+  - tree
+  - unzip
+  - vim
+  - python-pip
+
+defaults_public_keys: []
+
+defaults_ssh_sshd_config: /etc/ssh/sshd_config
+defaults_ssh_permit_empty_password: no
+defaults_ssh_permit_root_login: false
+defaults_ssh_sshd_disable_password_login: false
+defaults_ssh_use_pam: true
+defaults_ssh_port: 22
+
+defaults_system_security_packages:
+  - fail2ban
+  - logwatch
+  - unattended-upgrades
+  - apt-listchanges
+
+defaults_system_security_logwatch_email: security@selbstmade.com
+defaults_system_security_fail2ban_whitelist: "127.0.0.1"

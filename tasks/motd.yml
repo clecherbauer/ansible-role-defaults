@@ -1,0 +1,15 @@
+---
+- name: check the motd file exists
+  stat:
+    path: /etc/motd
+  register: motd_file
+
+- name: add motd banner
+  copy:
+    src: "{{ defaults_motd_file }}"
+    dest: /etc/motd
+    owner: root
+    group: root
+    mode: 0644
+    backup: yes
+  when: motd_file.stat.isreg is defined and motd_file.stat.isreg
