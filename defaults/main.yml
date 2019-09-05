@@ -30,3 +30,5 @@ defaults_system_security_packages:
 
 defaults_system_security_logwatch_email: security@selbstmade.com
 defaults_system_security_fail2ban_whitelist: "127.0.0.1"
+
+defaults_user_name: selbstmade

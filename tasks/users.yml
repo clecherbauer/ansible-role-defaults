@@ -1,10 +1,16 @@
 ---
-- name: install selbstmade user
+- name: install {{ defaults_user_name }} user
   include_role:
     name: user
   vars:
     user_name: selbstmade
     user_pass: "{{ defaults_user_pw }}"
+
+- name: generate ssh key for user "{{ defaults_user_name }}"
+  openssh_keypair:
+    path: /home/{{ defaults_user_name }}/.ssh/id_rsa
+    owner: "{{ defaults_user_name }}"
+    group: "{{ defaults_user_name }}"
 
 - name: install ansible user
   include_role:
