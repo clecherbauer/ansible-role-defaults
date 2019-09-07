@@ -5,7 +5,7 @@
   vars:
     user_name: "{{ defaults_user_name }}"
     user_pass: "{{ defaults_user_pw }}"
-    user_authorized_keys: "{{ defaults_user_public_keys }}"
+    user_authorized_keys: "{{ defaults_user_authorized_keys }}"
 
 - name: install ansible user
   include_role:
@@ -13,4 +13,4 @@
   vars:
     user_name: ansible
     user_pass: "{{ defaults_ansible_user_pw }}"
-    user_authorized_keys: "{{ defaults_ansible_user_public_keys }}"
+    user_authorized_keys: "{{ defaults_ansible_user_authorized_keys }}"
