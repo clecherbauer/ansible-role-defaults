@@ -1,6 +1,6 @@
 ---
 - name: create {{ defaults_user_name }} user
-  include_role:
+  import_role:
     name: user
   vars:
     user_name: "{{ defaults_user_name }}"
@@ -8,7 +8,7 @@
     user_authorized_keys: "{{ defaults_user_authorized_keys }}"
 
 - name: install ansible user
-  include_role:
+  import_role:
     name: user
   vars:
     user_name: ansible
