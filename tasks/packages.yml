@@ -10,6 +10,18 @@
     state: present
   loop: "{{ defaults_packages }}"
 
+- name: install pip
+  apt:
+    name: "python-pip"
+    state: present
+  when: ansible_distribution == 'Debian'
+
+- name: install pip
+  apt:
+    name: "python3-pip"
+    state: present
+  when: ansible_distribution == 'Ubuntu'
+
 - name: upgrade all packages to the latest version
   apt:
     name: "*"
